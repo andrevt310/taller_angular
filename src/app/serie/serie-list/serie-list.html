@@ -1,0 +1,36 @@
+<div class="container-fluid mt-3">
+  <div class="row">
+    <div class="col-12 col-md-8">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Channel</th>
+            <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of series" (click)="onSelected(s)" style="cursor: pointer;">
+            <td><b>{{ s.id }}</b></td>
+            <td class="text-primary">{{ s.name }}</td>
+            <td>{{ s.channel }}</td>
+            <td>{{ s.seasons }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Seasons average: {{ averageSeasons }}</p>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card" style="width: 100%;" *ngIf="selected">
+        <img [src]="selectedSerie.poster" class="card-img-top" [alt]="selectedSerie.name">
+        <div class="card-body">
+          <h5 class="card-title">{{ selectedSerie.name }}</h5>
+          <p class="card-text text-justify">{{ selectedSerie.description }}</p>
+          <a [href]="selectedSerie.webpage" target="_blank">{{ selectedSerie.webpage }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
